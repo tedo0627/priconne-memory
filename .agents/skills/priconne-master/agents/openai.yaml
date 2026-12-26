@@ -1,0 +1,4 @@
+interface:
+  display_name: "プリコネR 日本版マスター更新"
+  short_description: "日本版のキャラ・育成段階・ピース取得先を照合し、差分を検証"
+  default_prompt: "$priconne-master で日本版の最新データを取得し、変更点を照合してマスターを更新してください。"
