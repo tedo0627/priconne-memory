@@ -10,16 +10,17 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@tanstack/react-table": "^8",
+    "@tanstack/react-table": "^9.3.8",
     "react": "^19",
     "react-dom": "^19"
   },
   "devDependencies": {
+    "@tanstack/table-core": "^9.3.8",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "prettier": "^3",
-    "typescript": "^5.9",
-    "vite": "^7",
-    "vitest": "^4"
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
   }
 }

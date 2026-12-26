@@ -2,7 +2,7 @@ import { iconUrl } from "./icon";
 import { Fragment, useMemo, useState, useReducer, useEffect } from "react";
 import { tableOptions } from "./table";
 import { createRoot } from "react-dom/client";
-import { useReactTable } from "@tanstack/react-table";
+import { useTable } from "@tanstack/react-table";
 import {
   chars,
   editMany,
@@ -203,7 +203,7 @@ function App() {
       tableOptions(filtered.slice(index * size, (index + 1) * size), visible),
     [filtered, index, size, visible],
   );
-  const table = useReactTable(optionsForPage);
+  const table = useTable(optionsForPage);
   const ids = filtered.map((r) => r.c.id);
   const checked = !!ids.length && ids.every((id) => selected.includes(id));
   function apply(list: string[], which: Side, changes: Patch) {
@@ -651,7 +651,7 @@ function App() {
                         </span>
                       </div>
                     </td>
-                    {row.getVisibleCells().map((x) => (
+                    {row.getAllCells().map((x) => (
                       <td key={x.id}>{cell(r, x.column.id)}</td>
                     ))}
                   </tr>
