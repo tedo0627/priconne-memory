@@ -1,0 +1,47 @@
+[
+  {
+    "id": "hard",
+    "name": "HARD",
+    "priority": 0
+  },
+  {
+    "id": "very_hard",
+    "name": "VERY HARD",
+    "priority": 1
+  },
+  {
+    "id": "dungeon",
+    "name": "ダンジョン",
+    "priority": 2
+  },
+  {
+    "id": "arena",
+    "name": "アリーナ",
+    "priority": 3
+  },
+  {
+    "id": "p_arena",
+    "name": "Pアリーナ",
+    "priority": 4
+  },
+  {
+    "id": "clan",
+    "name": "クラン",
+    "priority": 5
+  },
+  {
+    "id": "master",
+    "name": "マスター",
+    "priority": 6
+  },
+  {
+    "id": "side",
+    "name": "サイドストーリー",
+    "priority": 7
+  },
+  {
+    "id": "start",
+    "name": "スタートダッシュ",
+    "priority": 8
+  }
+]
