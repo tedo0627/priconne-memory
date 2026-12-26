@@ -4,7 +4,7 @@
 
 ## 基準データと照合方法
 
-[Expugn の日本版公開マスター](https://github.com/Expugn/priconne-database) の master_jp.db を参照しました。参照ファイルの SHA-256 は `af8f202d54d02014fc7bd914cf40fdb8e2799b12f0a99a28461106d5dcece709` です。これは非公式の公開データです。テーブル名が難読化されているため、以下の一覧と照合して転記しました。DB本体や記事、画像はアプリに含めていません。
+[Expugn の日本版公開マスター](https://github.com/Expugn/priconne-database) の master_jp.db を参照しました。参照ファイルの SHA-256 は `af8f202d54d02014fc7bd914cf40fdb8e2799b12f0a99a28461106d5dcece709` です。これは非公式の公開データです。テーブル名が難読化されているため、以下の一覧と照合して転記しました。DB本体や記事はアプリに含めていません。
 
 - [全キャラ評価](https://gamewith.jp/pricone-re/article/show/92923) の重複・表記差を除いた358衣装の名称、初期★と照合。IDは衣装別の6桁のユニットIDです。限定区分の初期★1はエクストラを除き配布に分類しました。
 - [★6](https://gamewith.jp/pricone-re/article/show/185813) 72衣装、[専用1](https://gamewith.jp/pricone-re/article/show/131925) 305衣装、[SP](https://gamewith.jp/pricone-re/article/show/545169) 46衣装、[専用2](https://gamewith.jp/pricone-re/article/show/421723) 72衣装はそれぞれ対象集合まで照合しました。
@@ -18,4 +18,4 @@
 - ショップは[マスターショップ一覧](https://gamewith.jp/pricone-re/article/show/151595)と[カイザーインサイト](https://priconne-redive.jp/news/information/20119/)・[ネビア](https://priconne-redive.jp/news/information/28217/)の追加告知も参照。期間、交換上限、現在の在庫は追跡しません。スタートダッシュは一度限りの入手先です。
 - 女神の秘石、期間限定イベント、汎用のランダム報酬は除外。取得方法の「−」は対象範囲で確認できた取得先がないことを示します。
 - 初回は未所持扱いです。加入済みのキャラは所持に変更してください。恒常以外の本人ピース解放は計算しません。[エクストラの解放](https://gamewith.jp/pricone-re/article/show/291127) に使う他キャラ分を含む3000個は割り当てず、加入後の育成費だけを計算します。
-- アイコンは共通の代替表示です。サンプル版の保存データとは分離しています。
+- アイコンは [Redive Estertion](https://redive.estertion.win/icon/unit/) から必要なWebPだけを取得し、public/icons からサイトと一緒に配信します。現在の★1～2、★3～5、★6に応じて衣装IDに10、30、60を加えます。画像の権利は各権利者に帰属します。読み込み失敗時は共通の代替表示になります。サンプル版の保存データとは分離しています。

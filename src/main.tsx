@@ -1,3 +1,4 @@
+import { iconUrl } from "./icon";
 import { Fragment, useMemo, useState, useReducer, useEffect } from "react";
 import { tableOptions } from "./table";
 import { createRoot } from "react-dom/client";
@@ -120,12 +121,15 @@ function balance(n: number | null) {
     </strong>
   );
 }
-function Icon({ path }: { path: string | null }) {
+function Icon({ src }: { src: string }) {
   const [failed, set] = useState(false);
-  return path && !failed ? (
+  return !failed ? (
     <img
       alt=""
-      src={import.meta.env.BASE_URL + path}
+      src={src}
+      loading="lazy"
+      decoding="async"
+      referrerPolicy="no-referrer"
       onError={() => set(true)}
     />
   ) : (
@@ -634,7 +638,10 @@ function App() {
                     </td>
                     <td className="pin">
                       <div>
-                        <Icon path={c.icon} />
+                        <Icon
+                          key={r.e.current.rarity}
+                          src={iconUrl(c.id, r.e.current.rarity, c.icon)}
+                        />
                         <span>
                           <b>{c.name}</b>
                           <small>
