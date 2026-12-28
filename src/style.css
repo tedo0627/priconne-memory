@@ -5,6 +5,8 @@ main {
   --text: #28344d;
   --soft: #edf1fa;
   --accent: #554ac9;
+  --positive: #146c40;
+  --negative: #ac2432;
   background: var(--bg);
   color: var(--text);
   font:
@@ -23,6 +25,8 @@ main[data-theme="dark"] {
   --text: #eef1ff;
   --soft: #272f46;
   --accent: #bab4ff;
+  --positive: #78e4a7;
+  --negative: #ffa4aa;
 }
 header,
 footer,
@@ -68,11 +72,11 @@ select {
 }
 select[data-max="true"],
 .pin[data-owned="true"] .ownership {
-  --status: light-dark(#146c40, #78e4a7);
+  --status: var(--positive);
 }
 select[data-max="false"],
 .pin[data-owned="false"] .ownership {
-  --status: light-dark(#ac2432, #ffa4aa);
+  --status: var(--negative);
 }
 select[data-max] {
   color: var(--status);
