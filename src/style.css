@@ -163,7 +163,32 @@ th.pin {
 .pin[data-owned="false"] :is(img, .dummy) {
   filter: grayscale(1);
 }
-.pin[data-owned="false"] b {
+.character-name {
+  position: relative;
+  display: inline-block;
+}
+.character-name button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-weight: bold;
+}
+.character-name button:hover {
+  text-decoration: underline;
+}
+.character-name [role="status"]:not(:empty) {
+  z-index: 1;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: var(--text);
+  color: var(--card);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  pointer-events: none;
+}
+.pin[data-owned="false"] .character-name button {
   opacity: 0.75;
 }
 .pin small {

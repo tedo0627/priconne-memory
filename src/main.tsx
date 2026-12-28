@@ -136,6 +136,34 @@ function balance(n: number | null) {
     </strong>
   );
 }
+function CharacterName({ name }: { name: string }) {
+  const [message, setMessage] = useState("");
+  useEffect(() => {
+    if (!message) return;
+    const timer = window.setTimeout(() => setMessage(""), 1800);
+    return () => window.clearTimeout(timer);
+  }, [message]);
+
+  async function copyName() {
+    setMessage("");
+    try {
+      await navigator.clipboard.writeText(name);
+      setMessage("コピーしました");
+    } catch {
+      setMessage("コピーできませんでした");
+    }
+  }
+
+  return (
+    <span className="character-name">
+      <button type="button" title="クリックでコピー" onClick={copyName}>
+        {name}
+      </button>
+      <span role="status">{message}</span>
+    </span>
+  );
+}
+
 function Icon({ src }: { src: string }) {
   const [failed, set] = useState(false);
   return !failed ? (
@@ -658,7 +686,7 @@ function App() {
                           src={iconUrl(c.id, r.e.current.rarity, c.icon)}
                         />
                         <span>
-                          <b>{c.name}</b>
+                          <CharacterName name={c.name} />
                           <small>
                             {categories[c.category]}
                             <span className="ownership">
