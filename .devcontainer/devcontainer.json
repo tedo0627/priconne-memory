@@ -1,8 +1,5 @@
 {
-    "name": "pricone-calculater",
-    // "dockerComposeFile": "compose.yml",
-    // "service": "workspace",
-    // "workspaceFolder": "/workspace"
+    "name": "priconne-memory",
     "image": "mcr.microsoft.com/devcontainers/javascript-node:26-bookworm",
     "overrideCommand": true
 }
