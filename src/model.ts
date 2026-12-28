@@ -105,6 +105,8 @@ export function edit(c: Character, e: Entry, s: Side, patch: Patch) {
     Object.assign(next[s], { [k]: v });
     changed = true;
   }
+  if (changed && next[s].equipment1Sp && c.equipment1.spAvailable)
+    next[s].equipment1LevelCap = c.equipment1.maxLevel;
   if (s === "current") {
     if (patch.owned === false) next.current = empty(c).current;
     else if (
@@ -119,7 +121,7 @@ export function edit(c: Character, e: Entry, s: Side, patch: Patch) {
       a.owned = true;
   } else if (changed) {
     if (t.equipment1Sp && a.rarity < 5) t.rarity = Math.max(5, t.rarity ?? 0);
-    const min = t.equipment1Sp ? 370 : t.rarity === 6 ? 30 : 0;
+    const min = t.rarity === 6 ? 30 : 0;
     if (c.equipment1.available && a.equipment1LevelCap < min)
       t.equipment1LevelCap = Math.max(min, t.equipment1LevelCap ?? 0);
   }

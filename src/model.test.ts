@@ -138,6 +138,16 @@ it("前提と解放を重複加算しない", () => {
       .equipment1LevelCap,
   ).toBe(370);
 });
+it("現在と目標のSPを済にすると専用1はキャラの最大上限になる", () => {
+  const unit = { ...c, equipment1: { ...c.equipment1, maxLevel: 360 } };
+  for (const side of ["current", "target"] as const) {
+    const e = edit(unit, empty(unit), side, {
+      equipment1LevelCap: 30,
+      equipment1Sp: true,
+    });
+    expect(e[side].equipment1LevelCap).toBe(360);
+  }
+});
 it("未実装SPの最大指定は後から有効にならない", () => {
   const old = { ...c, equipment1: { ...c.equipment1, spAvailable: false } };
   const e = edit(old, empty(old), "target", {
