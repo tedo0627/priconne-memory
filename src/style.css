@@ -66,6 +66,24 @@ button,
 select {
   cursor: pointer;
 }
+select[data-max="true"] {
+  --status: light-dark(#146c40, #78e4a7);
+}
+select[data-max="false"] {
+  --status: light-dark(#ac2432, #ffa4aa);
+}
+select[data-max] {
+  color: var(--status);
+  border-color: color-mix(in srgb, var(--status) 55%, var(--card));
+  background-color: color-mix(in srgb, var(--status) 10%, var(--card));
+}
+select[data-max] option {
+  color: var(--text);
+  background: var(--card);
+}
+select[data-max] option:disabled {
+  color: GrayText;
+}
 button:hover,
 button[aria-pressed="true"] {
   color: var(--accent);

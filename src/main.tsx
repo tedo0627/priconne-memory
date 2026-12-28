@@ -63,8 +63,10 @@ function Picker({
   min?: number;
   bulk?: boolean;
 }) {
+  const isMax = v === list.at(-1) || (k === "limitBreak" && v === "ring");
   return (
     <select
+      data-max={bulk ? undefined : isMax}
       aria-label={labels[k]}
       value={JSON.stringify(v) ?? ""}
       onChange={(e) =>
