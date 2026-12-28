@@ -66,10 +66,12 @@ button,
 select {
   cursor: pointer;
 }
-select[data-max="true"] {
+select[data-max="true"],
+.pin[data-owned="true"] .ownership {
   --status: light-dark(#146c40, #78e4a7);
 }
-select[data-max="false"] {
+select[data-max="false"],
+.pin[data-owned="false"] .ownership {
   --status: light-dark(#ac2432, #ffa4aa);
 }
 select[data-max] {
@@ -148,6 +150,25 @@ th.pin {
 }
 .pin div {
   flex-wrap: nowrap;
+}
+.pin[data-owned="false"] :is(img, .dummy) {
+  filter: grayscale(1);
+}
+.pin[data-owned="false"] b {
+  opacity: 0.75;
+}
+.pin small {
+  opacity: 1;
+  margin-top: 2px;
+}
+.ownership {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-weight: 600;
+  color: var(--status);
+  background: color-mix(in srgb, var(--status) 13%, var(--card));
 }
 img,
 .dummy {

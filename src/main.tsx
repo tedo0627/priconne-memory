@@ -638,7 +638,7 @@ function App() {
                         {open ? "▾" : "▸"}
                       </button>
                     </td>
-                    <td className="pin">
+                    <td className="pin" data-owned={r.e.current.owned}>
                       <div>
                         <Icon
                           key={r.e.current.rarity}
@@ -647,8 +647,10 @@ function App() {
                         <span>
                           <b>{c.name}</b>
                           <small>
-                            {categories[c.category]} ・{" "}
-                            {r.e.current.owned ? "所持" : "未所持"}
+                            {categories[c.category]}
+                            <span className="ownership">
+                              {r.e.current.owned ? "所持" : "未所持"}
+                            </span>
                           </small>
                         </span>
                       </div>
