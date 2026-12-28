@@ -30,6 +30,7 @@ export const cols: Record<string, string> = {
 export const sorts: Record<string, string> = {
   id: "ID",
   name: "キャラ名",
+  nameId: "キャラ名（衣装違いはID順）",
   ...cols,
   memory: "メモピ必要",
   gap: "メモピ不足",
@@ -189,11 +190,14 @@ export function matches(r: Row, s: Settings) {
   );
 }
 export function compare(s: Settings) {
+  const direction = s.sort.direction === "asc" ? 1 : -1;
   function value(r: Row) {
     const k = s.sort.key;
     switch (k) {
       case "name":
         return r.c.name;
+      case "nameId":
+        return r.c.name.split("（", 1)[0];
       case "id":
         return Number(r.c.id);
       case "memorySources":
@@ -224,10 +228,12 @@ export function compare(s: Settings) {
         ? Number(y !== null)
         : y === null
           ? -1
-          : (s.sort.direction === "asc" ? 1 : -1) *
+          : direction *
             (typeof x === "string"
               ? x.localeCompare(String(y), "ja")
               : x - Number(y));
-    return order || Number(a.c.id) - Number(b.c.id);
+    if (order) return order;
+    const idOrder = Number(a.c.id) - Number(b.c.id);
+    return s.sort.key === "nameId" ? direction * idOrder : idOrder;
   };
 }

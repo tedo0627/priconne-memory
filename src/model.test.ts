@@ -181,6 +181,22 @@ it("復元と異常入力", () => {
   s.characters[chars[0].id].inventory.memoryPiece = -1;
   expect(() => parse(JSON.stringify(s))).toThrow();
 });
+it("衣装名を除いたキャラ名で並べ、同名ならIDの数値順にする", () => {
+  const s = initial().settings;
+  const list = [
+    { ...c, id: "10", name: "ユイ（アストラル）" },
+    { ...c, id: "2", name: "ユイ（サマー）" },
+    { ...c, id: "3", name: "ヒヨリ" },
+  ];
+  const all = rows(Object.fromEntries(list.map((x) => [x.id, empty(x)])), list);
+  const ids = () => all.sort(compare(s)).map((r) => r.c.id);
+  s.sort.key = "name";
+  expect(ids()).toEqual(["3", "10", "2"]);
+  s.sort.key = "nameId";
+  expect(ids()).toEqual(["3", "2", "10"]);
+  s.sort.direction = "desc";
+  expect(ids()).toEqual(["10", "2", "3"]);
+});
 it("取得方法はORかつ区分とAND、最優先でソート", () => {
   const s = initial().settings;
   s.filters = { memorySources: ["hard", "arena"], 区分: ["permanent"] };
