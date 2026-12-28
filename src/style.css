@@ -114,6 +114,11 @@ section > div {
   margin: 5px;
   gap: 12px;
 }
+.icon-rights {
+  flex-basis: 100%;
+  margin-top: 6px;
+  text-align: center;
+}
 article {
   overflow: auto;
   max-height: 65vh;

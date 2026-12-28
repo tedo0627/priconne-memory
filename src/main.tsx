@@ -738,6 +738,9 @@ function App() {
             </option>
           ))}
         </select>
+        <small className="icon-rights">
+          本サイトに掲載しているキャラクターアイコンの著作権その他の権利は、各権利者に帰属します。
+        </small>
       </footer>
     </main>
   );
