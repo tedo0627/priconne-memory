@@ -230,9 +230,15 @@ function App() {
     settings({ filters: { ...s.filters, [k]: v } });
   }
   const all = useMemo(() => rows(characters), [characters]);
+  const [lockedOrder, setLockedOrder] = useState<string[] | null>(null);
+  const ordered = useMemo(() => {
+    if (!lockedOrder) return [...all].sort(compare(s));
+    const byId = new Map(all.map((r) => [r.c.id, r]));
+    return lockedOrder.map((id) => byId.get(id)!);
+  }, [all, s, lockedOrder]);
   const filtered = useMemo(
-    () => all.filter((r) => matches(r, s)).sort(compare(s)),
-    [all, s],
+    () => ordered.filter((r) => matches(r, s)),
+    [ordered, s],
   );
   const size = s.pageSize || Math.max(1, all.length),
     last = Math.max(0, Math.ceil(filtered.length / size) - 1),
@@ -323,6 +329,7 @@ function App() {
       localStorage.setItem(key, JSON.stringify(next));
       blocked = false;
       dispatch(next);
+      setLockedOrder(null);
       select([]);
       expand([]);
       go(0);
@@ -604,6 +611,7 @@ function App() {
         <span style={{ flex: 1 }} />
         並び順{" "}
         <select
+          disabled={lockedOrder !== null}
           value={s.sort.key}
           onChange={(e) =>
             settings({ sort: { ...s.sort, key: e.target.value } })
@@ -616,6 +624,7 @@ function App() {
           ))}
         </select>
         <button
+          disabled={lockedOrder !== null}
           onClick={() =>
             settings({
               sort: {
@@ -627,6 +636,18 @@ function App() {
         >
           {s.sort.direction === "asc" ? "↑ 昇順" : "↓ 降順"}
         </button>
+        <label>
+          <input
+            type="checkbox"
+            checked={lockedOrder !== null}
+            onChange={(e) =>
+              setLockedOrder(
+                e.target.checked ? ordered.map((r) => r.c.id) : null,
+              )
+            }
+          />
+          並び順を固定
+        </label>
       </nav>
       <article>
         <table>
