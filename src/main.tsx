@@ -64,9 +64,22 @@ function Picker({
   bulk?: boolean;
 }) {
   const isMax = v === list.at(-1) || (k === "limitBreak" && v === "ring");
+  const next = isMax ? list[0] : list.at(-1);
   return (
     <select
       data-max={bulk ? undefined : isMax}
+      title={
+        bulk
+          ? undefined
+          : k === "owned" && isMax
+            ? "ミドルクリックで未所持に戻し、現在の育成状況をリセット"
+            : `ミドルクリックで${isMax ? title(k, list[0]) : "最大"}に設定`
+      }
+      onMouseDown={(e) => {
+        if (bulk || e.button !== 1) return;
+        e.preventDefault();
+        set(next);
+      }}
       aria-label={labels[k]}
       value={JSON.stringify(v) ?? ""}
       onChange={(e) =>
