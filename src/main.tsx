@@ -26,7 +26,7 @@ import {
   parse,
   key,
   compare,
-  matches,
+  filterRows,
   sizes,
   flags,
   checks,
@@ -230,15 +230,10 @@ function App() {
     settings({ filters: { ...s.filters, [k]: v } });
   }
   const all = useMemo(() => rows(characters), [characters]);
-  const [lockedOrder, setLockedOrder] = useState<string[] | null>(null);
-  const ordered = useMemo(() => {
-    if (!lockedOrder) return [...all].sort(compare(s));
-    const byId = new Map(all.map((r) => [r.c.id, r]));
-    return lockedOrder.map((id) => byId.get(id)!);
-  }, [all, s, lockedOrder]);
+  const [lockedRows, setLockedRows] = useState<Row[] | null>(null);
   const filtered = useMemo(
-    () => ordered.filter((r) => matches(r, s)),
-    [ordered, s],
+    () => filterRows(all, s, lockedRows),
+    [all, s, lockedRows],
   );
   const size = s.pageSize || Math.max(1, all.length),
     last = Math.max(0, Math.ceil(filtered.length / size) - 1),
@@ -329,7 +324,7 @@ function App() {
       localStorage.setItem(key, JSON.stringify(next));
       blocked = false;
       dispatch(next);
-      setLockedOrder(null);
+      setLockedRows(null);
       select([]);
       expand([]);
       go(0);
@@ -611,7 +606,7 @@ function App() {
         <span style={{ flex: 1 }} />
         並び順{" "}
         <select
-          disabled={lockedOrder !== null}
+          disabled={lockedRows !== null}
           value={s.sort.key}
           onChange={(e) =>
             settings({ sort: { ...s.sort, key: e.target.value } })
@@ -624,7 +619,7 @@ function App() {
           ))}
         </select>
         <button
-          disabled={lockedOrder !== null}
+          disabled={lockedRows !== null}
           onClick={() =>
             settings({
               sort: {
@@ -639,14 +634,12 @@ function App() {
         <label>
           <input
             type="checkbox"
-            checked={lockedOrder !== null}
+            checked={lockedRows !== null}
             onChange={(e) =>
-              setLockedOrder(
-                e.target.checked ? ordered.map((r) => r.c.id) : null,
-              )
+              setLockedRows(e.target.checked ? [...all].sort(compare(s)) : null)
             }
           />
-          並び順を固定
+          並び順と絞り込み結果を固定
         </label>
       </nav>
       <article>

@@ -8,7 +8,7 @@ import {
   editMany,
   type Character,
 } from "./model";
-import { initial, parse, matches, compare } from "./store";
+import { initial, parse, matches, compare, filterRows } from "./store";
 const c: Character = {
   id: "1",
   name: "テスト",
@@ -270,4 +270,20 @@ it("旧版の全目標未設定は一度だけ移行し、バックアップと�
   expect(parse(raw, true).characters["100101"]).toEqual(e);
   state.characters["100101"] = e;
   expect(parse(JSON.stringify(state))).toEqual(state);
+});
+
+it("固定中はメモピ不足が解消しても最新値の行を残し、解除時に除外する", () => {
+  const { characters, settings } = initial();
+  settings.filters = { メモピ不足のみ: ["yes"] };
+  const locked = rows(characters).sort(compare(settings));
+  const row = locked.find((r) => matches(r, settings))!;
+  const updated = structuredClone(characters);
+  updated[row.c.id].inventory.memoryPiece = row.memory!;
+  const all = rows(updated);
+  const visible = filterRows(all, settings, locked);
+  expect(visible[0].c.id).toBe(row.c.id);
+  expect(visible[0].gap).toBe(0);
+  expect(filterRows(all, settings, null)).not.toContain(visible[0]);
+  settings.search = "該当なし";
+  expect(filterRows(all, settings, locked)).toEqual([]);
 });

@@ -237,3 +237,10 @@ export function compare(s: Settings) {
     return s.sort.key === "nameId" ? direction * idOrder : idOrder;
   };
 }
+
+export function filterRows(all: Row[], s: Settings, lockedRows: Row[] | null) {
+  if (!lockedRows) return all.filter((r) => matches(r, s)).sort(compare(s));
+  // 固定時の値で絞り込み、表示と編集には最新の行を使う。
+  const byId = new Map(all.map((r) => [r.c.id, r]));
+  return lockedRows.filter((r) => matches(r, s)).map((r) => byId.get(r.c.id)!);
+}
