@@ -95,6 +95,13 @@ button[aria-pressed="true"] {
   color: var(--accent);
   border-color: currentColor;
 }
+button.delete-list {
+  color: var(--negative);
+  border-color: currentColor;
+}
+button.delete-list:hover {
+  background: color-mix(in srgb, var(--negative) 12%, var(--card));
+}
 button:disabled {
   opacity: 0.45;
 }
@@ -146,6 +153,57 @@ th {
   background: var(--soft);
   z-index: 2;
   font-size: 13px;
+}
+.selection {
+  padding: 0;
+}
+.selection label {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.selection input {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 2px solid color-mix(in srgb, var(--text) 35%, var(--card));
+  border-radius: 6px;
+  margin: 0;
+  cursor: pointer;
+}
+.selection label:hover input:not(:checked) {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--card));
+}
+.selection input:checked {
+  background: #554ac9;
+  border-color: #554ac9;
+}
+.selection input:checked::before {
+  content: "";
+  width: 5px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+.selection input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (forced-colors: active) {
+  .selection input {
+    appearance: auto;
+  }
+  .selection input:checked::before {
+    content: none;
+  }
 }
 .pin {
   position: sticky;
@@ -224,6 +282,9 @@ td input:not([type="checkbox"]) {
 }
 tr:hover td {
   background: var(--soft);
+}
+tr:has(> .selection input:checked) > td {
+  background: color-mix(in srgb, var(--accent) 10%, var(--card));
 }
 .details {
   display: grid;

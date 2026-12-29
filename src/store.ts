@@ -73,6 +73,8 @@ export function initial(theme = "light", fresh = true) {
       sort: { key: "id", direction: "asc" },
       filters: {} as Record<string, string[]>,
       search: "",
+      myLists: [] as { name: string; members: string[] }[],
+      activeList: "",
       hiddenColumns: [] as string[],
       sourceOrder: ids,
       pageSize: 50,
@@ -139,6 +141,21 @@ export function parse(raw: string, backup = false) {
       Object.hasOwn(sorts, s.sort.key) &&
       ["asc", "desc"].includes(s.sort.direction),
   );
+  const { myLists = [], activeList = "" } = s;
+  assert(Array.isArray(myLists));
+  const names = new Set<string>();
+  const characterIds = Object.keys(result.characters);
+  for (const list of myLists) {
+    object(list);
+    assert(
+      typeof list.name === "string" &&
+        list.name.trim() &&
+        !names.has(list.name),
+    );
+    subset(list.members, characterIds);
+    names.add(list.name);
+  }
+  assert(activeList === "" || names.has(activeList));
   subset(s.hiddenColumns, Object.keys(cols));
   subset(s.sourceOrder, ids);
   for (const [k, v] of Object.entries(s.filters)) {
@@ -155,6 +172,8 @@ export function parse(raw: string, backup = false) {
   }
   result.settings = {
     ...s,
+    myLists,
+    activeList,
     sourceOrder: [
       ...s.sourceOrder,
       ...ids.filter((i) => !s.sourceOrder.includes(i)),
@@ -178,6 +197,10 @@ export function parse(raw: string, backup = false) {
 export function matches(r: Row, s: Settings) {
   const f = s.filters;
   return (
+    (!s.activeList ||
+      s.myLists
+        .find((list) => list.name === s.activeList)
+        ?.members.includes(r.c.id) === true) &&
     r.c.name.toLowerCase().includes(s.search.trim().toLowerCase()) &&
     sourceKeys.every(
       (k) => !f[k]?.length || f[k].some((x) => r.c[k].includes(x)),

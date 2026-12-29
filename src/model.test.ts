@@ -287,3 +287,36 @@ it("固定中はメモピ不足が解消しても最新値の行を残し、解�
   settings.search = "該当なし";
   expect(filterRows(all, settings, locked)).toEqual([]);
 });
+
+it("マイリストは重複所属でき、固定中も検索と併用できる", () => {
+  const { characters, settings } = initial();
+  const all = rows(characters);
+  const [a, b] = all;
+  settings.myLists = [
+    { name: "ハード", members: [a.c.id, b.c.id] },
+    { name: "優先", members: [a.c.id] },
+  ];
+  settings.activeList = "ハード";
+  expect(filterRows(all, settings, null)).toHaveLength(2);
+  settings.search = b.c.name;
+  expect(filterRows(all, settings, all)).toEqual([b]);
+  settings.activeList = "優先";
+  expect(filterRows(all, settings, all)).toEqual([]);
+  settings.search = "";
+  expect(filterRows(all, settings, all)).toEqual([a]);
+});
+
+it("マイリストをバックアップから復元し、旧形式と不正な登録も判別する", () => {
+  const state = initial();
+  const raw = () =>
+    JSON.stringify({ ...state, exportedAt: new Date().toISOString() });
+  const old = JSON.parse(raw());
+  delete old.settings.myLists;
+  delete old.settings.activeList;
+  expect(parse(JSON.stringify(old), true)).toEqual(state);
+  state.settings.myLists = [{ name: "ハード", members: [chars[0].id] }];
+  state.settings.activeList = "ハード";
+  expect(parse(raw(), true)).toEqual(state);
+  state.settings.myLists[0].members.push("unknown");
+  expect(() => parse(raw(), true)).toThrow();
+});

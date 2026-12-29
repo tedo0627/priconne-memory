@@ -194,6 +194,105 @@ function load() {
     matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light",
   );
 }
+type ListSettings = Pick<State["settings"], "myLists" | "activeList">;
+
+function ListOptions({ lists }: { lists: ListSettings["myLists"] }) {
+  return lists.map(({ name, members }) => (
+    <option key={name} value={name}>
+      {name}（{members.length}人）
+    </option>
+  ));
+}
+
+function ListManager({
+  myLists,
+  activeList,
+  selected,
+  save,
+}: ListSettings & {
+  selected: string[];
+  save: (next: ListSettings) => void;
+}) {
+  const [target, setTarget] = useState(activeList);
+  const list = myLists.find((item) => item.name === target) ?? myLists[0];
+  const members = new Set(list?.members);
+  const added = selected.filter((id) => !members.has(id));
+  const removed = selected.length - added.length;
+
+  function nameList(rename: boolean) {
+    const name = prompt("マイリスト名", rename ? list.name : "")?.trim();
+    if (!name || (rename && name === list.name)) return;
+    if (myLists.some((item) => item.name === name))
+      return alert("同じ名前のマイリストがあります。");
+    setTarget(name);
+    save({
+      myLists: rename
+        ? myLists.map((item) => (item === list ? { ...item, name } : item))
+        : [...myLists, { name, members: selected }],
+      activeList: rename && activeList === list.name ? name : activeList,
+    });
+  }
+  function update(add: boolean) {
+    const next = add
+      ? [...list.members, ...added]
+      : list.members.filter((id) => !selected.includes(id));
+    save({
+      myLists: myLists.map((item) =>
+        item === list ? { ...item, members: next } : item,
+      ),
+      activeList,
+    });
+  }
+  function remove() {
+    if (
+      !confirm(`「${list.name}」を削除しますか？育成状況や所持数は残ります。`)
+    )
+      return;
+    setTarget("");
+    save({
+      myLists: myLists.filter((item) => item !== list),
+      activeList: activeList === list.name ? "" : activeList,
+    });
+  }
+  return (
+    <>
+      <div>
+        <button onClick={() => nameList(false)}>
+          {selected.length
+            ? `選択中の${selected.length}人で新規作成`
+            : "新規作成"}
+        </button>
+        <small>
+          表のチェックで対象を選択します。非表示の選択分も含みます。
+        </small>
+      </div>
+      {list && (
+        <div>
+          <label>
+            編集先{" "}
+            <select
+              value={list.name}
+              onChange={(e) => setTarget(e.target.value)}
+            >
+              <ListOptions lists={myLists} />
+            </select>
+          </label>
+          <button disabled={!added.length} onClick={() => update(true)}>
+            {added.length}人を追加
+          </button>
+          <button disabled={!removed} onClick={() => update(false)}>
+            {removed}人をリストから外す
+          </button>
+          <button onClick={() => nameList(true)}>名前変更</button>
+          <button className="delete-list" onClick={remove}>
+            リスト削除
+          </button>
+        </div>
+      )}
+    </>
+  );
+}
+
 function App() {
   const [state, dispatch] = useReducer(
     (_: State, next: State) => next,
@@ -413,7 +512,18 @@ function App() {
           value={s.search}
           onChange={(e) => settings({ search: e.target.value })}
         />
+        <label>
+          マイリスト{" "}
+          <select
+            value={s.activeList}
+            onChange={(e) => settings({ activeList: e.target.value })}
+          >
+            <option value="">全キャラ</option>
+            <ListOptions lists={s.myLists} />
+          </select>
+        </label>
         {[
+          "リスト管理",
           "フィルター",
           "一括設定",
           "表示列",
@@ -435,6 +545,15 @@ function App() {
 
       {panel && (
         <section>
+          {panel === "リスト管理" && (
+            <ListManager
+              key={s.activeList}
+              myLists={s.myLists}
+              activeList={s.activeList}
+              selected={selected}
+              save={settings}
+            />
+          )}
           {panel === "フィルター" && (
             <>
               {sourceKeys.map((k) => (
@@ -646,19 +765,21 @@ function App() {
         <table>
           <thead>
             <tr>
-              <th>
-                <input
-                  type="checkbox"
-                  aria-label="該当全件を選択"
-                  checked={checked}
-                  onChange={() =>
-                    select(
-                      checked
-                        ? selected.filter((x) => !ids.includes(x))
-                        : [...new Set([...selected, ...ids])],
-                    )
-                  }
-                />
+              <th className="selection">
+                <label>
+                  <input
+                    type="checkbox"
+                    aria-label="該当全件を選択"
+                    checked={checked}
+                    onChange={() =>
+                      select(
+                        checked
+                          ? selected.filter((x) => !ids.includes(x))
+                          : [...new Set([...selected, ...ids])],
+                      )
+                    }
+                  />
+                </label>
               </th>
               <th></th>
               <th className="pin">キャラ</th>
@@ -676,13 +797,15 @@ function App() {
               return (
                 <Fragment key={id}>
                   <tr>
-                    <td>
-                      <input
-                        type="checkbox"
-                        checked={selected.includes(id)}
-                        aria-label={c.name}
-                        onChange={() => select(toggle(selected, id))}
-                      />
+                    <td className="selection">
+                      <label>
+                        <input
+                          type="checkbox"
+                          checked={selected.includes(id)}
+                          aria-label={c.name}
+                          onChange={() => select(toggle(selected, id))}
+                        />
+                      </label>
                     </td>
                     <td>
                       <button
